@@ -3,6 +3,11 @@
 # числу вхождения слов в текст, сохраните в виде питоновского 
 # словаря. Сортируйте полученные данные по убыванию.
 
+# cd Desktop/study/MoDCaPotI/intro/ 
+# source .venv/bin/activate.fish
+# python filter_counter.py
+
+
 import re
 import pprint
 
