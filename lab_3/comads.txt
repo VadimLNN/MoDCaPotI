@@ -1,0 +1,4 @@
+docker compose up --build -d mongodb
+docker compose run --rm python
+    
+docker compose down    
