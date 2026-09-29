@@ -1,0 +1,17 @@
+services:
+  python:
+    build: .
+    container_name: lab_4_python
+    depends_on:
+      - mongodb
+    stdin_open: true
+    tty: true
+
+  mongodb:
+    image: mongo:7
+    container_name: lab_4_mdb
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
