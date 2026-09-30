@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="lab-token" content="{{ token }}">
+  <title>Лабораторная №5 — Selenium</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+<main>
+  <header><p class="eyebrow">СБОР И ОБРАБОТКА ИНФОРМАЦИИ</p><h1>Лабораторная №5 <span>Selenium</span></h1>
+    <p>Выберите источник, запустите сбор и сохраните результат в MongoDB.</p></header>
+  <form id="start-form">
+    <fieldset id="options"><legend>Что собираем?</legend>
+      <div class="variants">
+        <label class="choice"><input type="radio" name="variant" value="mail" checked><span><strong>01 · Входящие письма</strong><small>Вход в собственный ящик Mail.ru вручную</small></span></label>
+        <label class="choice"><input type="radio" name="variant" value="products"><span><strong>02 · Товары</strong><small>{{ site }} · {{ section }}</small></span></label>
+      </div>
+      <div id="mail-options"><label for="mailbox">Адрес ящика, в который вы войдёте</label><input id="mailbox" type="email" placeholder="имя@mail.ru" autocomplete="email" maxlength="254" required>
+        <p class="hint">Откроется окно почты прямо на этой странице. Пароль и код подтверждения вводите на сайте Mail.ru. Открытие письма может пометить его прочитанным.</p></div>
+      <p id="product-info" hidden>Разрешённая альтернатива М.Видео: динамический учебный каталог с кнопкой Load More. Предложения на сайте учебные.</p>
+      <label for="limit">Максимальное количество записей</label><input id="limit" type="number" min="1" max="10000" step="1" value="10" required>
+      <button type="submit" id="start">Открыть почту</button>
+    </fieldset>
+  </form>
+  <p id="error" role="alert" hidden></p>
+  <section id="job" hidden aria-label="Ход выполнения">
+    <div class="status-line"><h2 id="status" aria-live="polite">Запуск…</h2><button id="stop" class="secondary">Остановить</button></div>
+    <div class="stats"><div><b id="collected">0</b>Собрано</div><div><b id="inserted">0</b>Добавлено</div><div><b id="updated">0</b>Обновлено</div><div><b id="skipped">0</b>Пропущено</div></div>
+    <div id="mail-screen" hidden>
+      <div class="login-actions"><p>Войдите в почту ниже, откройте «Входящие» и нажмите кнопку.</p><button id="confirm">Я вошёл — собрать письма</button></div>
+      <iframe id="desktop" title="Окно браузера для входа в Mail.ru" allow="clipboard-read; clipboard-write"></iframe>
+      <p class="hint">Это отдельный браузер лабораторной. Для вставки текста можно использовать буфер обмена в боковой панели окна. После сбора сессия закрывается.</p>
+    </div>
+    <details open><summary>Ход сбора</summary><pre id="logs" aria-live="off"></pre></details>
+  </section>
+  <footer>Данные сохраняются между запусками. Чтобы закрыть приложение, нажмите Ctrl+C в терминале с Docker Compose.</footer>
+</main>
+</body>
+</html>

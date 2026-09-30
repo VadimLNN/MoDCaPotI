@@ -1,0 +1,57 @@
+services:
+  python:
+    build:
+      context: .
+      network: host
+    pull_policy: build
+    init: true
+    stop_grace_period: 60s
+    # Native Linux: avoids the unavailable bridge/veth on this machine.
+    # Every server explicitly binds to loopback only.
+    network_mode: host
+    environment:
+      MONGO_URI: mongodb://127.0.0.1:27018/
+      WEB_PORT: ${WEB_PORT:-8080}
+      MONGO_DB: ${MONGO_DB:-lab5}
+      HEADLESS: ${HEADLESS:-true}
+      WAIT_TIMEOUT: ${WAIT_TIMEOUT:-20}
+      PAGE_TIMEOUT: ${PAGE_TIMEOUT:-45}
+      RUN_TIMEOUT: ${RUN_TIMEOUT:-180}
+      MANUAL_TIMEOUT: ${MANUAL_TIMEOUT:-600}
+      LOAD_ATTEMPTS: ${LOAD_ATTEMPTS:-30}
+      STALL_ATTEMPTS: ${STALL_ATTEMPTS:-3}
+      MONGO_TIMEOUT: ${MONGO_TIMEOUT:-15}
+      DIAGNOSTICS: ${DIAGNOSTICS:-false}
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    stdin_open: true
+    tty: true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os, urllib.request; urllib.request.urlopen('http://127.0.0.1:' + os.environ.get('WEB_PORT', '8080') + '/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+    shm_size: 1gb
+    # Chromium's temporary profile (including session cookies) lives in RAM.
+    tmpfs:
+      - /tmp:size=1g,mode=1777
+    volumes:
+      - ./diagnostics:/app/diagnostics
+
+  mongodb:
+    image: mongo:7
+    network_mode: host
+    command: ["mongod", "--bind_ip", "127.0.0.1", "--port", "27018"]
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--port", "27018", "--quiet", "--eval", "quit(db.adminCommand('ping').ok ? 0 : 1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+volumes:
+  mongo_data:
