@@ -1,0 +1,5 @@
+Scrapy==2.13.3
+pymongo>=4.10,<5
+Pillow>=11,<13
+scrapy-playwright==0.0.44
+playwright==1.55.0

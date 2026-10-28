@@ -107,8 +107,8 @@ def make_item(source: str, title: str, url: str, anchor, date_str: str) -> dict:
 
 MAIL_SELECTORS = [
     '//div[contains(@class, "daynews")]//a[starts-with(@href, "https://news.mail.ru/")]',
-    '//a[starts-with(@href, "https://news.mail.ru/") and .//text()]',
-    '//a[contains(@href, "news.mail.ru/") and .//text()]',
+    '//a[starts-with(@href, "") and .//text()]',
+    '//a[contains(@href, "newhttps://news.mail.ru/s.mail.ru/") and .//text()]',
 ]
 
 
