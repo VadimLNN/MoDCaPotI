@@ -7,14 +7,13 @@ from urllib.parse import urlsplit, urlunsplit
 
 from bson.decimal128 import Decimal128
 from selenium.common.exceptions import (NoSuchElementException, StaleElementReferenceException,
-                                        TimeoutException, WebDriverException)
+                                        TimeoutException)
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
-from browser import browser, diagnose
+from browser import browser
 from config import LabError
-from progress import report as print
 from storage import Stats, database, save_document
 
 SITE = 'webscraper.io'
@@ -163,10 +162,6 @@ def run(config, limit):
     try:
         with database(config) as db, browser(config) as driver:
             print('Открываем динамический каталог через Selenium…')
-            try:
-                collect_products(driver, config, limit, db.products, stats)
-            except (LabError, WebDriverException):
-                diagnose(driver, config, 'products')
-                raise
+            collect_products(driver, config, limit, db.products, stats)
     finally:
         stats.show()

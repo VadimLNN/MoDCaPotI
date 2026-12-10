@@ -1,9 +1,7 @@
 """Короткоживущий Chromium; профиль только в RAM, без журналов WebDriver."""
-import json
 import os
 import shutil
 from contextlib import contextmanager
-from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -13,13 +11,12 @@ from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.chrome.service import Service
 
 from config import LabError
-from progress import report as print
 
 
 @contextmanager
 def browser(config):
     if not config.headless and not os.getenv('DISPLAY'):
-        raise LabError('Для видимого браузера запустите docker compose up и откройте http://localhost:8080 или используйте локальную графическую сессию.')
+        raise LabError('Для видимого браузера запустите main.py локально в графической сессии с HEADLESS=false (README).')
     ram_dir = Path('/tmp' if os.getenv('IN_DOCKER') == '1' else '/dev/shm')
     if not ram_dir.is_dir() or not os.access(ram_dir, os.W_OK):
         raise LabError('Нужен доступный RAM-каталог /dev/shm для временного профиля Chromium (локальный Linux).')
@@ -57,34 +54,3 @@ def browser(config):
                     driver.quit()
                 except WebDriverException:
                     pass
-
-
-def diagnose(driver, config, scope):
-    """Почтовый DOM не экспортируем: он может включать пароли/токены."""
-    if not config.diagnostics:
-        return
-    try:
-        folder = Path('diagnostics')
-        folder.mkdir(mode=0o700, exist_ok=True)
-        stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%f')
-        if scope == 'mail':
-            # Только структурные счётчики. Ни URL, ни HTML, ни снимков почты.
-            data = {'windows': len(driver.window_handles),
-                    'frames': len(driver.find_elements('tag name', 'iframe'))}
-            (folder / f'mail-{stamp}.json').write_text(json.dumps(data), encoding='utf-8')
-        else:
-            # Только публичная область каталога, без script, input, ссылок и атрибутов.
-            html = driver.execute_script('''
-                const node = document.querySelector('.test-items-container');
-                if (!node) return null;
-                const copy = node.cloneNode(true);
-                copy.querySelectorAll('script,input,iframe,textarea').forEach(n => n.remove());
-                for (const n of [copy, ...copy.querySelectorAll('*')])
-                    for (const a of [...n.attributes]) n.removeAttribute(a.name);
-                return copy.outerHTML;
-            ''')
-            if html:
-                (folder / f'products-{stamp}.html').write_text(html, encoding='utf-8')
-        print('Диагностика сохранена в diagnostics/. Не публикуйте содержимое без проверки.')
-    except (OSError, WebDriverException):
-        print('Не удалось сохранить диагностику.')

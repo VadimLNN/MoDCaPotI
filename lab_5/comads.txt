@@ -1,64 +1,21 @@
-# Все команды выполнять из lab_5.
-# Простой запуск: .env не обязателен
-docker compose up
-# Откройте http://localhost:8080 в своём браузере
-# В почту входите самостоятельно в окне внутри страницы.
+# Выполнять из lab_5.
+docker compose build
+docker compose run --rm python
 
-# Необязательные настройки, только если собственного .env ещё нет:
-cp .env.example .env
+# Просмотр товаров
+docker compose exec mongodb mongosh --port 27018 lab5 --quiet --eval 'db.products.find({}, {_id:0}).forEach(printjson); print("Всего: " + db.products.countDocuments({}))'
 
-# Проверка конфигурации, сборка и запуск
-docker compose config --quiet
-docker compose build python
-docker compose up -d --wait mongodb
-docker compose run --rm python python main.py
+# Просмотр писем без полного текста
+docker compose exec mongodb mongosh --port 27018 lab5 --quiet --eval 'db.emails.find({}, {_id:0,mailbox:1,sender:1,sent_date:1,subject:1}).forEach(printjson)'
 
-# Локальный видимый браузер: Debian/Ubuntu Linux, графическая сессия
-sudo apt-get update
-sudo apt-get install -y python3-venv chromium chromium-driver
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-docker compose up -d --wait mongodb
-HEADLESS=false MONGO_URI=mongodb://127.0.0.1:27018/ .venv/bin/python main.py
-
-# Проверки Python и Compose
-.venv/bin/python -m compileall -q main.py webapp.py progress.py config.py browser.py storage.py variant_mail.py variant_products.py tests
-.venv/bin/python -m unittest discover -s tests -v
+# Проверки
 docker compose config --quiet
 docker compose run --rm --no-deps python python -m unittest discover -s tests -v
-# Синтетические DOM: многострочный HTML, скрытая цитата, iframe, товар без цены
 docker compose run --rm --no-deps python python -m tests.check_browser
 
-# Проверка подключения из приложения (создаёт индексы)
-docker compose run --rm python python -c 'from config import Config; from storage import database
-with database(Config.from_env()) as db:
-    print(db.command("ping"))'
+# Видимый браузер (после локальной установки зависимостей, см. README)
+docker compose up -d --wait mongodb
+HEADLESS=false .venv/bin/python main.py
 
-# Состояние MongoDB и healthcheck
-docker compose ps mongodb
-docker compose exec mongodb mongosh --port 27018 --quiet --eval 'db.adminCommand("ping")'
-
-# Письма — без полного текста
-docker compose exec mongodb mongosh --port 27018 lab5 --quiet --eval 'db.emails.find({}, {_id:0,mailbox:1,message_id:1,sender:1,sent_date:1,subject:1}).limit(10).forEach(printjson)'
-# Полное письмо — содержит личные данные, запускайте осознанно
-docker compose exec mongodb mongosh --port 27018 lab5 --quiet --eval 'printjson(db.emails.findOne({}, {_id:0}))'
-# Товары
-docker compose exec mongodb mongosh --port 27018 lab5 --quiet --eval 'db.products.find({}, {_id:0}).limit(10).forEach(printjson)'
-# Пример числового запроса
-docker compose exec mongodb mongosh --port 27018 lab5 --quiet --eval 'db.products.find({price:{$lt:NumberDecimal("100000")}}, {_id:0,name:1,price:1}).forEach(printjson)'
-# Число документов и индексы
-docker compose exec mongodb mongosh --port 27018 lab5 --quiet --eval 'printjson({emails:db.emails.countDocuments({}),products:db.products.countDocuments({})}); printjson(db.emails.getIndexes()); printjson(db.products.getIndexes())'
-
-# Повторите тот же вариант с тем же лимитом: добавлено 0, обновлены существующие.
-docker compose run --rm python python main.py
-# Дубликаты писем: ожидается []
-docker compose exec mongodb mongosh --port 27018 lab5 --quiet --eval 'printjson(db.emails.aggregate([{$group:{_id:{mailbox:"$mailbox",message_id:"$message_id"},n:{$sum:1}}},{$match:{n:{$gt:1}}}]).toArray())'
-# Дубликаты товаров: ожидается []
-docker compose exec mongodb mongosh --port 27018 lab5 --quiet --eval 'printjson(db.products.aggregate([{$group:{_id:{site:"$site",product_key:"$product_key"},n:{$sum:1}}},{$match:{n:{$gt:1}}}]).toArray())'
-
-# Необязательная диагностика: ограниченный HTML каталога / только счётчики окон почты
-DIAGNOSTICS=true docker compose up
-
-# Остановка БЕЗ удаления volume
+# Остановка с сохранением данных
 docker compose down
-

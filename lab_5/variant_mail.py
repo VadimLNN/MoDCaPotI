@@ -5,14 +5,13 @@ from time import monotonic
 from urllib.parse import urlsplit, urlunsplit
 
 from selenium.common.exceptions import (NoSuchElementException, NoSuchFrameException,
-    NoSuchWindowException, StaleElementReferenceException, TimeoutException, WebDriverException)
+    NoSuchWindowException, StaleElementReferenceException, TimeoutException)
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
-from browser import browser, diagnose
+from browser import browser
 from config import LabError
-from progress import report as print
 from storage import Stats, database, save_document
 
 LOGIN_URL = 'https://account.mail.ru/login'
@@ -278,7 +277,6 @@ def collect_mail(driver, config, mailbox, limit, collection, stats):
             except (LabError, NoSuchElementException, TimeoutException, StaleElementReferenceException) as exc:
                 stats.skipped += 1
                 print(str(exc) if isinstance(exc, LabError) else 'Письмо пропущено: его структура не распознана или загрузка не завершилась.')
-                diagnose(driver, config, 'mail')
             finally:
                 if driver.current_window_handle != list_window:
                     driver.close()
@@ -316,13 +314,9 @@ def run(config, mailbox, password, limit):
     stats = Stats()
     try:
         with database(config) as db, browser(config) as driver:
-            try:
-                login(driver, config, mailbox, password)
-                password = None
-                collect_mail(driver, config, mailbox, limit, db.emails, stats)
-            except (LabError, WebDriverException):
-                diagnose(driver, config, 'mail')
-                raise
+            login(driver, config, mailbox, password)
+            password = None
+            collect_mail(driver, config, mailbox, limit, db.emails, stats)
     finally:
         password = None
         stats.show()

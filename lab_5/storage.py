@@ -1,13 +1,11 @@
 """Соединение с MongoDB и повторяемое сохранение обеих коллекций."""
 from contextlib import contextmanager
 from dataclasses import dataclass
-from time import monotonic, sleep
 
 from pymongo import MongoClient
-from pymongo.errors import ConnectionFailure, PyMongoError
+from pymongo.errors import PyMongoError
 
 from config import LabError
-from progress import report as print
 
 
 @dataclass
@@ -26,26 +24,17 @@ class Stats:
 def database(config):
     client = None
     try:
-        client = MongoClient(config.mongo_uri, serverSelectionTimeoutMS=1000,
-                             connectTimeoutMS=1000, socketTimeoutMS=5000,
+        client = MongoClient(config.mongo_uri, serverSelectionTimeoutMS=5000,
+                             connectTimeoutMS=5000, socketTimeoutMS=5000,
                              timeoutMS=5000, tz_aware=True)
-        deadline = monotonic() + config.mongo_timeout
-        while True:
-            try:
-                client.admin.command('ping')
-                break
-            except ConnectionFailure:
-                if monotonic() >= deadline:
-                    raise LabError("MongoDB недоступна. Запустите сервис mongodb и проверьте MONGO_URI.") from None
-                sleep(min(0.5, max(0, deadline - monotonic())))
+        client.admin.command('ping')
         db = client[config.mongo_db]
-        # Новая БД lab5 не меняет старую mail_parser и её индексы.
         db.emails.create_index([('mailbox', 1), ('message_id', 1)], unique=True)
         db.products.create_index([('site', 1), ('product_key', 1)], unique=True)
         print('Соединение с MongoDB установлено.')
         yield db
     except PyMongoError:
-        raise LabError('Ошибка MongoDB: проверьте доступ, настройки и уникальные индексы. Подробности соединения скрыты.') from None
+        raise LabError('Ошибка MongoDB: запустите сервис mongodb, проверьте MONGO_URI и уникальные индексы.') from None
     finally:
         if client is not None:
             client.close()
