@@ -1,0 +1,2 @@
+docker compose exec mongodb mongosh books_db --quiet --eval 'db.book24.find({}, {_id: 0}).forEach(printjson)' 
+docker compose exec mongodb mongosh books_db --quiet --eval 'db.book24.countDocuments({})'
