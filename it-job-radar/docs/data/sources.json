@@ -1,0 +1,28 @@
+[
+  {
+    "source": "HH",
+    "status": "error",
+    "received": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "duplicates": 0,
+    "last_success": null,
+    "errors": [
+      "HTTPError"
+    ],
+    "seconds": 1.3906,
+    "stored": 0
+  },
+  {
+    "source": "Telegram",
+    "status": "skipped",
+    "received": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "duplicates": 0,
+    "seconds": 0,
+    "errors": [],
+    "last_success": null,
+    "stored": 0
+  }
+]

@@ -1,0 +1,45 @@
+"""Conservative matching: title alone never identifies a vacancy."""
+import hashlib
+import re
+from collections import Counter
+
+from rapidfuzz.fuzz import ratio
+
+
+def canonical(text):
+    return re.sub(r'\s+', ' ', (text or '').casefold()).strip()
+
+
+def exact_keys(row):
+    keys = {('id', row['source'], row['id']), ('url', row['url'])}
+    if row.get('company') and row.get('description'):
+        values = [canonical(row.get(k)) for k in ('title', 'company', 'description', 'city', 'grade', 'work_format')]
+        keys.add(('hash', hashlib.sha256('\0'.join(values).encode()).hexdigest()))
+    return keys
+
+
+def fuzzy(a, b, threshold=90):
+    if not a.get('company') or not b.get('company') or not a.get('description') or not b.get('description'):
+        return False
+    for key in ('city', 'grade', 'work_format'):
+        if a.get(key) not in (None, 'Unknown') and b.get(key) not in (None, 'Unknown') and a[key] != b[key]:
+            return False
+    return (ratio(canonical(a['company']), canonical(b['company'])) >= 95
+            and ratio(canonical(a['title']), canonical(b['title'])) >= threshold
+            and ratio(canonical(a['description']), canonical(b['description'])) >= threshold)
+
+
+def deduplicate(rows, threshold=90, method='combined'):
+    kept, seen, removed = [], set(), Counter()
+    # Newest versions win. Refreshes by source/id are handled before this step.
+    for row in sorted(rows, key=lambda x: x['collected_at'], reverse=True):
+        keys = exact_keys(row)
+        duplicate = method != 'fuzzy' and bool(seen & keys)
+        if not duplicate and method != 'exact':
+            duplicate = any(fuzzy(row, other, threshold) for other in kept)
+        seen.update(keys)
+        if duplicate:
+            removed[row['source']] += 1
+        else:
+            kept.append(row)
+    return kept, dict(removed)

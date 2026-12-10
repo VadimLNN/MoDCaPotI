@@ -1,0 +1,108 @@
+{
+  "generated_at": "2026-12-10T16:53:00.011106+00:00",
+  "python": "3.14.10",
+  "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44",
+  "source_comparison": {
+    "snapshot_at": "2026-12-10T16:41:40.882273+00:00",
+    "mode": "real",
+    "sources": [
+      {
+        "source": "HH",
+        "status": "error",
+        "received": 0,
+        "unique_received": null,
+        "completeness": null,
+        "salary_share": null,
+        "seconds": 1.3906,
+        "errors": [
+          "HTTPError"
+        ]
+      },
+      {
+        "source": "Telegram",
+        "status": "skipped",
+        "received": 0,
+        "unique_received": null,
+        "completeness": null,
+        "salary_share": null,
+        "seconds": 0,
+        "errors": []
+      }
+    ]
+  },
+  "deduplication": [
+    {
+      "method": "exact",
+      "pairs": 16,
+      "threshold": 90,
+      "tp": 4,
+      "fp": 0,
+      "fn": 3,
+      "tn": 9,
+      "precision": 1.0,
+      "recall": 0.5714285714285714,
+      "f1": 0.7272727272727273,
+      "median_seconds": 0.0004460820055101067
+    },
+    {
+      "method": "fuzzy",
+      "pairs": 16,
+      "threshold": 90,
+      "tp": 4,
+      "fp": 1,
+      "fn": 3,
+      "tn": 8,
+      "precision": 0.8,
+      "recall": 0.5714285714285714,
+      "f1": 0.6666666666666666,
+      "median_seconds": 0.00020547800522763282
+    },
+    {
+      "method": "combined",
+      "pairs": 16,
+      "threshold": 90,
+      "tp": 6,
+      "fp": 1,
+      "fn": 1,
+      "tn": 8,
+      "precision": 0.8571428571428571,
+      "recall": 0.8571428571428571,
+      "f1": 0.8571428571428571,
+      "median_seconds": 0.0005572210066020489
+    }
+  ],
+  "concurrency": {
+    "mode": "simulated I/O: 10 ms/task + normalization",
+    "repetitions": 3,
+    "results": [
+      {
+        "workers": 1,
+        "tasks": 24,
+        "median_seconds": 0.26349438600300346,
+        "throughput_per_second": 91.08353450735923,
+        "speedup": 1.0
+      },
+      {
+        "workers": 2,
+        "tasks": 24,
+        "median_seconds": 0.1322011939919321,
+        "throughput_per_second": 181.54147686037285,
+        "speedup": 1.9931316658084335
+      },
+      {
+        "workers": 4,
+        "tasks": 24,
+        "median_seconds": 0.06817412500095088,
+        "throughput_per_second": 352.03972181036795,
+        "speedup": 3.865020431128794
+      },
+      {
+        "workers": 8,
+        "tasks": 24,
+        "median_seconds": 0.03874871500011068,
+        "throughput_per_second": 619.3753779946367,
+        "speedup": 6.800080622086457
+      }
+    ]
+  }
+}

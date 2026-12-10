@@ -1,0 +1,40 @@
+name: IT Job Radar · CI
+on:
+  push:
+    paths:
+      - 'it-job-radar/**'
+      - '.github/workflows/it-job-radar-*.yml'
+  pull_request:
+    paths:
+      - 'it-job-radar/**'
+      - '.github/workflows/it-job-radar-*.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: it-job-radar-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.13', '3.14']
+    defaults:
+      run:
+        working-directory: it-job-radar
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m venv .venv
+      - run: .venv/bin/python -m pip install -r requirements.lock.txt
+      - run: .venv/bin/python -m pytest -q
+      - run: node --test tests/test_ui.cjs
+      - run: .venv/bin/python main.py --demo
+      - run: .venv/bin/python benchmarks/run.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: it-job-radar-experiments-${{ matrix.python }}
+          path: it-job-radar/benchmarks/results.json

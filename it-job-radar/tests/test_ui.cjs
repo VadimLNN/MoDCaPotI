@@ -1,0 +1,14 @@
+const assert = require('node:assert/strict');
+const {matches,safeURL,salaryText}=require('../docs/js/app.js');
+const v={title:'Python developer',company:'Test',description:'Django',skills:['Python'],salary_min:100,salary_max:200,currency:'RUB',grade:'Senior',city:'Москва',source:'HH',work_format:'Remote',category:'Backend'};
+assert(matches(v,{query:'PYTHON',skills:'Python',grade:'Senior',city:'Москва',source:'HH',work_format:'Remote',category:'Backend',currency:'RUB',min:150}));
+assert(!matches(v,{skills:'Go'}));
+assert(!matches(v,{query:'Java'}));
+assert(!matches(v,{min:150}));
+assert(!matches(v,{min:300,currency:'RUB'}));
+assert(!matches(v,{min:100,currency:'USD'}));
+assert.equal(safeURL('javascript:alert(1)'),null);
+assert.equal(safeURL('https://user:pass@hh.ru/'),null);
+assert.equal(safeURL('https://hh.ru/vacancy/1'),'https://hh.ru/vacancy/1');
+assert.equal(salaryText({...v,salary_min:null,salary_max:null}),'Зарплата не указана');
+console.log('UI: search, all filters, salary currency guard and safe links passed');

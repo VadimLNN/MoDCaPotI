@@ -1,0 +1,46 @@
+[
+  {
+    "source": "HH",
+    "status": "ok",
+    "received": 6,
+    "accepted": 6,
+    "rejected": 0,
+    "duplicates": 0,
+    "last_success": "2026-12-10T16:53:18.066346+00:00",
+    "errors": [],
+    "unique_received": 6,
+    "completeness": {
+      "title": 1.0,
+      "company": 1.0,
+      "description": 1.0,
+      "city": 1.0,
+      "skills": 1.0,
+      "currency": 1.0
+    },
+    "salary_share": 1.0,
+    "seconds": 0.0092,
+    "stored": 6
+  },
+  {
+    "source": "Telegram",
+    "status": "ok",
+    "received": 6,
+    "accepted": 6,
+    "rejected": 0,
+    "duplicates": 0,
+    "last_success": "2026-12-10T16:53:18.070674+00:00",
+    "errors": [],
+    "unique_received": 6,
+    "completeness": {
+      "title": 1.0,
+      "company": 1.0,
+      "description": 1.0,
+      "city": 1.0,
+      "skills": 1.0,
+      "currency": 0.8333
+    },
+    "salary_share": 0.8333333333333334,
+    "seconds": 0.0043,
+    "stored": 6
+  }
+]

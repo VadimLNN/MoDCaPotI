@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="IT Job Radar — учебный мониторинг IT-вакансий">
+  <title>IT Job Radar · аналитика вакансий</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/chart.umd.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span class="brand-icon">⌁</span><span>IT Job Radar<small>ПУЛЬС IT-ВАКАНСИЙ</small></span></a>
+    <p class="nav-label">РАБОЧЕЕ ПРОСТРАНСТВО</p>
+    <nav aria-label="Разделы">
+      <a href="#overview" data-page="overview">◫ <span>Обзор рынка</span></a>
+      <a href="#vacancies" data-page="vacancies">▤ <span>Вакансии</span></a>
+      <a href="#sources" data-page="sources">◎ <span>Источники</span></a>
+    </nav>
+    <div class="sidebar-bottom"><span class="live-dot"></span> Учебный исследовательский проект<p>Открытые данные.<br>Прозрачные методы.</p></div>
+  </aside>
+  <main>
+    <header class="topbar"><span>МОНИТОРИНГ / <strong id="breadcrumb">Обзор</strong></span><div class="toolbar"><a id="mode-link" href="?demo=1">Демо</a><button id="theme" type="button" aria-label="Переключить тему">◐ Тема</button></div></header>
+    <div id="status" role="status" aria-live="polite">Загрузка данных…</div>
+    <section id="overview" class="page">
+      <div class="page-heading"><div><p class="eyebrow">ДАННЫЕ ДЛЯ НОВЫХ РЕШЕНИЙ</p><h1>Рынок IT в деталях<span>.</span></h1><p class="muted">Технологии, направления и предложения — в одном месте.</p></div><span class="pill">HH.ru + Telegram</span></div>
+      <p class="notice">Это ограниченная выборка объявлений, а не исчерпывающая статистика рынка. Зарплаты разделены по валюте и налоговой базе.</p>
+      <div id="metrics" class="metrics"></div>
+      <div class="charts">
+        <article class="panel wide"><h2>Кого ищут компании</h2><p class="muted">Распределение по специальностям</p><div class="chart"><canvas id="category-chart" role="img" aria-label="Вакансии по специальностям"></canvas></div><div id="category-summary" class="chart-summary"></div></article>
+        <article class="panel"><h2>Технологии в спросе</h2><p class="muted">Число вакансий с упоминанием</p><div class="chart"><canvas id="skills-chart" role="img" aria-label="Востребованные технологии"></canvas></div><div id="skills-summary" class="chart-summary"></div></article>
+        <article class="panel"><h2>Уровень специалистов</h2><div class="chart"><canvas id="grade-chart" role="img" aria-label="Распределение грейдов"></canvas></div><div id="grade-summary" class="chart-summary"></div></article>
+        <article class="panel"><h2>Где работают</h2><div class="chart"><canvas id="work_format-chart" role="img" aria-label="Формат работы"></canvas></div><div id="work_format-summary" class="chart-summary"></div></article>
+        <article class="panel"><h2>Динамика выборки</h2><p class="muted">Сохранённые вакансии по дням сбора</p><div class="chart"><canvas id="history-chart" role="img" aria-label="Динамика количества вакансий"></canvas></div><div id="history-summary" class="chart-summary"></div></article>
+        <article class="panel wide"><h2>Зарплатные ориентиры</h2><div class="inline-controls"><label>Валюта<select id="salary-currency"></select></label><label>Налоговая база<select id="salary-tax"><option value="unknown">Не указана</option><option value="gross">До налогов</option><option value="net">На руки</option></select></label><label>Разрез<select id="salary-dimension"><option value="category">Специальность</option><option value="grade">Грейд</option></select></label></div><p class="muted">Медиана середины вилки; при одной границе используется она. n — размер выборки.</p><div class="chart"><canvas id="salary-chart" role="img" aria-label="Медианные зарплаты"></canvas></div><div id="salary-summary" class="chart-summary"></div></article>
+        <article class="panel"><h2>Технологии вместе</h2><p class="muted">Самые частые сочетания в объявлениях</p><div id="pairs"></div></article>
+      </div>
+    </section>
+    <section id="vacancies" class="page" hidden>
+      <div class="page-heading"><div><p class="eyebrow">НАЙДИТЕ СВОЁ НАПРАВЛЕНИЕ</p><h1>Вакансии<span>.</span></h1><p class="muted">Поиск по названию, компании, описанию и навыкам.</p></div></div>
+      <form id="filters" class="panel filters">
+        <label class="search">Поиск<input id="query" type="search" placeholder="Python, DevOps, название компании…"></label>
+        <label>Специальность<select id="filter-category"></select></label><label>Грейд<select id="filter-grade"></select></label>
+        <label>Технология<select id="filter-skills"></select></label><label>Город<select id="filter-city"></select></label>
+        <label>Формат работы<select id="filter-work_format"></select></label><label>Источник<select id="filter-source"></select></label>
+        <label>Валюта<select id="filter-currency"></select></label><label>Зарплата от<input id="min-salary" type="number" min="0" step="1000" placeholder="Любая"></label>
+        <label>Сортировка<select id="sort"><option value="date">Сначала новые</option><option value="salary">Зарплата по убыванию</option></select></label>
+        <button type="reset">Сбросить фильтры</button>
+      </form>
+      <p id="results-count" role="status"></p><div id="vacancy-list" class="vacancy-list"></div><button id="more" hidden>Показать ещё</button>
+    </section>
+    <section id="sources" class="page" hidden>
+      <div class="page-heading"><div><p class="eyebrow">ПРОЗРАЧНОСТЬ СБОРА</p><h1>Источники данных<span>.</span></h1><p class="muted">Результаты последнего запуска и сохранённая выборка.</p></div></div>
+      <div id="source-list" class="source-list"></div><p class="notice">Пропущенный Telegram обычно означает отсутствие каналов или переменных авторизации. При ошибке старые данные сохраняются. Дубликаты считаются после объединения; обновления одного ID не считаются дубликатами.</p>
+    </section>
+    <footer>IT JOB RADAR <span>Курсовой проект · Методы сбора и обработки информации в сети Интернет</span></footer>
+  </main>
+</body>
+</html>

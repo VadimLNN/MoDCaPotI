@@ -1,0 +1,7 @@
+requests>=2.32.4,<3
+beautifulsoup4>=4.13,<5
+Telethon>=1.42,<2
+rapidfuzz>=3.14,<4
+pandas>=2.3.3,<4
+PyYAML>=6.0.3,<7
+pytest>=8.4,<10

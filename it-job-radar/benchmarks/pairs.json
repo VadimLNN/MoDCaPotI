@@ -1,0 +1,18 @@
+[
+  {"name":"Повтор source/id", "duplicate":true, "a":{}, "b":{"id":"base","url":"https://example.com/other","title":"Backend software engineer","description":"Полностью отредактированный текст"}},
+  {"name":"Одинаковый URL", "duplicate":true, "a":{}, "b":{"url":"https://example.com/base","description":"Обновлённое описание"}},
+  {"name":"Точная копия между источниками", "duplicate":true, "a":{}, "b":{"source":"Telegram"}},
+  {"name":"Пробелы и регистр", "duplicate":true, "a":{}, "b":{"title":"SENIOR PYTHON DEVELOPER  ","company":"  EXAMPLE LABS"}},
+  {"name":"Опечатка в заголовке", "duplicate":true, "a":{}, "b":{"title":"Senior Python developr"}},
+  {"name":"Незначительное изменение текста", "duplicate":true, "a":{}, "b":{"description":"Разработка серверной платформы платежей на Python и PostgreSQL. Поддержка API, тестирование, работа в команде. Docker, Git, Linux. Откликайтесь!"}},
+  {"name":"Одна должность, другая компания", "duplicate":false, "a":{}, "b":{"company":"Other Systems"}},
+  {"name":"Одна должность, другой город", "duplicate":false, "a":{}, "b":{"city":"Казань"}},
+  {"name":"Одна компания, другой грейд", "duplicate":false, "a":{}, "b":{"title":"Junior Python developer","grade":"Junior"}},
+  {"name":"Одна компания, другой проект", "duplicate":false, "a":{}, "b":{"description":"Обработка геологических данных, моделирование залежей и научные вычисления. Поддержка настольного приложения."}},
+  {"name":"Неизвестны обе компании", "duplicate":false, "a":{"company":null}, "b":{"company":null}},
+  {"name":"Другой формат работы", "duplicate":false, "a":{}, "b":{"work_format":"Office"}},
+  {"name":"Нет описаний", "duplicate":false, "a":{"description":""}, "b":{"description":""}},
+  {"name":"Разные специальности", "duplicate":false, "a":{}, "b":{"title":"Senior QA automation engineer"}},
+  {"name":"Разные команды с почти одинаковым шаблоном", "duplicate":false, "a":{}, "b":{"description":"Разработка серверной платформы доставки на Python и PostgreSQL. Поддержка API, тестирование, работа в команде. Docker, Git, Linux."}},
+  {"name":"Перефразированная копия", "duplicate":true, "a":{}, "b":{"title":"Senior Python backend engineer","description":"Example Labs приглашает опытного разработчика серверных сервисов. Предстоит создавать платёжные API с использованием PostgreSQL и Python, писать тесты; инструменты Docker, Git и Linux."}}
+]

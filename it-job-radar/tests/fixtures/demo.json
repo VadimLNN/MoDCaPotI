@@ -1,0 +1,246 @@
+[
+  {
+    "id": "demo-0",
+    "title": "Senior Python Backend developer",
+    "company": "Тестовая компания 1",
+    "description": "ДЕМОНСТРАЦИОННАЯ ВАКАНСИЯ. Ищем Senior Python Backend developer. Разработка и сопровождение учебного сервиса. Стек: Python PostgreSQL Docker. Это вымышленная запись, отклик невозможен.",
+    "salary_min": 180000,
+    "salary_max": 280000,
+    "currency": "RUB",
+    "city": "Москва",
+    "work_format": "Remote",
+    "experience": "Учебный пример",
+    "skills": [
+      "Python",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "source": "HH",
+    "url": "https://example.com/demo/0",
+    "published_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+    "id": "demo-1",
+    "title": "Junior Frontend React developer",
+    "company": "Тестовая компания 2",
+    "description": "ДЕМОНСТРАЦИОННАЯ ВАКАНСИЯ. Ищем Junior Frontend React developer. Разработка и сопровождение учебного сервиса. Стек: JavaScript TypeScript React Git. Это вымышленная запись, отклик невозможен.",
+    "salary_min": 70000,
+    "salary_max": 110000,
+    "currency": "RUB",
+    "city": "Новосибирск",
+    "work_format": "Hybrid",
+    "experience": "Учебный пример",
+    "skills": [
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "Git"
+    ],
+    "source": "Telegram",
+    "url": "https://example.com/demo/1",
+    "published_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+    "id": "demo-2",
+    "title": "Middle DevOps engineer",
+    "company": "Тестовая компания 3",
+    "description": "ДЕМОНСТРАЦИОННАЯ ВАКАНСИЯ. Ищем Middle DevOps engineer. Разработка и сопровождение учебного сервиса. Стек: Linux Kubernetes Terraform Docker Prometheus Grafana. Это вымышленная запись, отклик невозможен.",
+    "salary_min": 160000,
+    "salary_max": 240000,
+    "currency": "RUB",
+    "city": "Санкт-Петербург",
+    "work_format": "Remote",
+    "experience": "Учебный пример",
+    "skills": [
+      "Linux",
+      "Kubernetes",
+      "Terraform",
+      "Docker",
+      "Prometheus",
+      "Grafana"
+    ],
+    "source": "HH",
+    "url": "https://example.com/demo/2",
+    "published_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+    "id": "demo-3",
+    "title": "SRE engineer",
+    "company": "Тестовая компания 4",
+    "description": "ДЕМОНСТРАЦИОННАЯ ВАКАНСИЯ. Ищем SRE engineer. Разработка и сопровождение учебного сервиса. Стек: Linux Go Kubernetes Prometheus. Это вымышленная запись, отклик невозможен.",
+    "salary_min": null,
+    "salary_max": null,
+    "currency": null,
+    "city": "Москва",
+    "work_format": "Hybrid",
+    "experience": "Учебный пример",
+    "skills": [
+      "Linux",
+      "Go",
+      "Kubernetes",
+      "Prometheus"
+    ],
+    "source": "Telegram",
+    "url": "https://example.com/demo/3",
+    "published_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+    "id": "demo-4",
+    "title": "QA engineer",
+    "company": "Тестовая компания 1",
+    "description": "ДЕМОНСТРАЦИОННАЯ ВАКАНСИЯ. Ищем QA engineer. Разработка и сопровождение учебного сервиса. Стек: Python Git Jenkins. Это вымышленная запись, отклик невозможен.",
+    "salary_min": 90000,
+    "salary_max": 140000,
+    "currency": "RUB",
+    "city": "Новосибирск",
+    "work_format": "Office",
+    "experience": "Учебный пример",
+    "skills": [
+      "Python",
+      "Git",
+      "Jenkins"
+    ],
+    "source": "HH",
+    "url": "https://example.com/demo/4",
+    "published_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+    "id": "demo-5",
+    "title": "Data engineer",
+    "company": "Тестовая компания 2",
+    "description": "ДЕМОНСТРАЦИОННАЯ ВАКАНСИЯ. Ищем Data engineer. Разработка и сопровождение учебного сервиса. Стек: Python Kafka PostgreSQL AWS. Это вымышленная запись, отклик невозможен.",
+    "salary_min": 180000,
+    "salary_max": 260000,
+    "currency": "RUB",
+    "city": "Санкт-Петербург",
+    "work_format": "Remote",
+    "experience": "Учебный пример",
+    "skills": [
+      "Python",
+      "Kafka",
+      "PostgreSQL",
+      "AWS"
+    ],
+    "source": "Telegram",
+    "url": "https://example.com/demo/5",
+    "published_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+    "id": "demo-6",
+    "title": "Senior Data Scientist",
+    "company": "Тестовая компания 3",
+    "description": "ДЕМОНСТРАЦИОННАЯ ВАКАНСИЯ. Ищем Senior Data Scientist. Разработка и сопровождение учебного сервиса. Стек: Python Linux. Это вымышленная запись, отклик невозможен.",
+    "salary_min": 200000,
+    "salary_max": 310000,
+    "currency": "RUB",
+    "city": "Москва",
+    "work_format": "Remote",
+    "experience": "Учебный пример",
+    "skills": [
+      "Python",
+      "Linux"
+    ],
+    "source": "HH",
+    "url": "https://example.com/demo/6",
+    "published_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+    "id": "demo-7",
+    "title": "Android developer",
+    "company": "Тестовая компания 4",
+    "description": "ДЕМОНСТРАЦИОННАЯ ВАКАНСИЯ. Ищем Android developer. Разработка и сопровождение учебного сервиса. Стек: Java Git. Это вымышленная запись, отклик невозможен.",
+    "salary_min": 140000,
+    "salary_max": 210000,
+    "currency": "RUB",
+    "city": "Новосибирск",
+    "work_format": "Hybrid",
+    "experience": "Учебный пример",
+    "skills": [
+      "Java",
+      "Git"
+    ],
+    "source": "Telegram",
+    "url": "https://example.com/demo/7",
+    "published_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+    "id": "demo-8",
+    "title": "Системный администратор",
+    "company": "Тестовая компания 1",
+    "description": "ДЕМОНСТРАЦИОННАЯ ВАКАНСИЯ. Ищем Системный администратор. Разработка и сопровождение учебного сервиса. Стек: Linux Bash Ansible Nginx. Это вымышленная запись, отклик невозможен.",
+    "salary_min": 80000,
+    "salary_max": 130000,
+    "currency": "RUB",
+    "city": "Санкт-Петербург",
+    "work_format": "Office",
+    "experience": "Учебный пример",
+    "skills": [
+      "Linux",
+      "Bash",
+      "Ansible",
+      "Nginx"
+    ],
+    "source": "HH",
+    "url": "https://example.com/demo/8",
+    "published_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+    "id": "demo-9",
+    "title": "Information Security engineer",
+    "company": "Тестовая компания 2",
+    "description": "ДЕМОНСТРАЦИОННАЯ ВАКАНСИЯ. Ищем Information Security engineer. Разработка и сопровождение учебного сервиса. Стек: Linux Python. Это вымышленная запись, отклик невозможен.",
+    "salary_min": 130000,
+    "salary_max": 180000,
+    "currency": "RUB",
+    "city": "Москва",
+    "work_format": "Office",
+    "experience": "Учебный пример",
+    "skills": [
+      "Linux",
+      "Python"
+    ],
+    "source": "Telegram",
+    "url": "https://example.com/demo/9",
+    "published_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+    "id": "demo-10",
+    "title": "Fullstack developer",
+    "company": "Тестовая компания 3",
+    "description": "ДЕМОНСТРАЦИОННАЯ ВАКАНСИЯ. Ищем Fullstack developer. Разработка и сопровождение учебного сервиса. Стек: TypeScript PostgreSQL React. Это вымышленная запись, отклик невозможен.",
+    "salary_min": 120000,
+    "salary_max": 200000,
+    "currency": "RUB",
+    "city": "Новосибирск",
+    "work_format": "Remote",
+    "experience": "Учебный пример",
+    "skills": [
+      "TypeScript",
+      "PostgreSQL",
+      "React"
+    ],
+    "source": "HH",
+    "url": "https://example.com/demo/10",
+    "published_at": "2026-01-01T00:00:00+00:00"
+  },
+  {
+    "id": "demo-11",
+    "title": "Intern Backend developer",
+    "company": "Тестовая компания 4",
+    "description": "ДЕМОНСТРАЦИОННАЯ ВАКАНСИЯ. Ищем Intern Backend developer. Разработка и сопровождение учебного сервиса. Стек: Go Git Redis. Это вымышленная запись, отклик невозможен.",
+    "salary_min": 35000,
+    "salary_max": 55000,
+    "currency": "RUB",
+    "city": "Санкт-Петербург",
+    "work_format": "Hybrid",
+    "experience": "Учебный пример",
+    "skills": [
+      "Go",
+      "Git",
+      "Redis"
+    ],
+    "source": "Telegram",
+    "url": "https://example.com/demo/11",
+    "published_at": "2026-01-01T00:00:00+00:00"
+  }
+]

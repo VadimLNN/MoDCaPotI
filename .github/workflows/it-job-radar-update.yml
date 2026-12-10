@@ -1,0 +1,98 @@
+name: IT Job Radar · Collect and publish
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: it-job-radar-data-and-pages
+  cancel-in-progress: false
+jobs:
+  collect:
+    # Explicit opt-in before this workflow creates a remote data branch.
+    if: vars.IT_JOB_RADAR_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: it-job-radar
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: python -m venv .venv
+      - run: .venv/bin/python -m pip install -r requirements.lock.txt
+      - run: .venv/bin/python -m pytest -q
+      - run: node --test tests/test_ui.cjs
+      - name: Restore durable snapshot from dedicated branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          refs=$(git ls-remote --heads origin refs/heads/it-job-radar-data)
+          if [ -n "$refs" ]; then
+            git fetch origin it-job-radar-data
+            git show FETCH_HEAD:snapshot.json > docs/data/snapshot.json
+          fi
+      - name: Collect independent sources concurrently
+        id: collect
+        continue-on-error: true
+        env:
+          HH_USER_AGENT: ${{ vars.HH_USER_AGENT }}
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          TELEGRAM_STRING_SESSION: ${{ secrets.TELEGRAM_STRING_SESSION }}
+        run: .venv/bin/python main.py
+      - name: Check snapshot before saving
+        run: .venv/bin/python validate_data.py docs/data/snapshot.json
+      - name: Persist snapshot (including source failure status)
+        shell: bash
+        run: |
+          set -euo pipefail
+          temp=$(mktemp -d)
+          cp docs/data/snapshot.json "$temp/snapshot.json"
+          refs=$(git ls-remote --heads origin refs/heads/it-job-radar-data)
+          if [ -n "$refs" ]; then
+            git fetch origin it-job-radar-data
+            git worktree add "$temp/branch" FETCH_HEAD
+          else
+            git worktree add --detach "$temp/branch" HEAD
+            git -C "$temp/branch" checkout --orphan it-job-radar-data
+            git -C "$temp/branch" rm -rf .
+          fi
+          cp "$temp/snapshot.json" "$temp/branch/snapshot.json"
+          git -C "$temp/branch" config user.name 'github-actions[bot]'
+          git -C "$temp/branch" config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C "$temp/branch" add snapshot.json
+          if ! git -C "$temp/branch" diff --cached --quiet; then
+            git -C "$temp/branch" commit -m 'IT Job Radar: update snapshot'
+            git -C "$temp/branch" push origin HEAD:refs/heads/it-job-radar-data
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: it-job-radar-snapshot
+          path: it-job-radar/docs/data/snapshot.json
+          retention-days: 30
+      - uses: actions/upload-pages-artifact@v3
+        if: vars.IT_JOB_RADAR_PAGES == 'true'
+        with:
+          path: it-job-radar/docs
+      - name: Report all-source failure
+        if: steps.collect.outcome == 'failure'
+        run: echo '::warning::Collection failed; previous vacancies and latest error status were preserved.'
+  deploy:
+    needs: collect
+    if: vars.IT_JOB_RADAR_PAGES == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

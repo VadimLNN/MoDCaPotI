@@ -1,0 +1,193 @@
+{
+  "total": 12,
+  "duplicates": 0,
+  "last_success": "2026-12-10T16:53:18.070674+00:00",
+  "source": {
+    "Telegram": 6,
+    "HH": 6
+  },
+  "category": {
+    "Backend": 2,
+    "Information Security": 1,
+    "Mobile Development": 1,
+    "Data Engineering": 1,
+    "SRE": 1,
+    "Frontend": 1,
+    "Fullstack": 1,
+    "System Administration": 1,
+    "Data Science": 1,
+    "QA": 1,
+    "DevOps": 1
+  },
+  "grade": {
+    "Unknown": 7,
+    "Senior": 2,
+    "Intern": 1,
+    "Junior": 1,
+    "Middle": 1
+  },
+  "work_format": {
+    "Remote": 5,
+    "Hybrid": 4,
+    "Office": 3
+  },
+  "skills": {
+    "Linux": 5,
+    "Python": 5,
+    "Git": 4,
+    "PostgreSQL": 3,
+    "Go": 2,
+    "Prometheus": 2,
+    "Kubernetes": 2,
+    "React": 2,
+    "TypeScript": 2,
+    "Docker": 2,
+    "Redis": 1,
+    "Java": 1,
+    "Kafka": 1,
+    "AWS": 1,
+    "JavaScript": 1,
+    "Bash": 1,
+    "Ansible": 1,
+    "Nginx": 1,
+    "Jenkins": 1,
+    "Grafana": 1
+  },
+  "skill_pairs": {
+    "Linux + Python": 2,
+    "PostgreSQL + Python": 2,
+    "Kubernetes + Linux": 2,
+    "Kubernetes + Prometheus": 2,
+    "Linux + Prometheus": 2,
+    "React + TypeScript": 2,
+    "Git + Go": 1,
+    "Git + Redis": 1,
+    "Go + Redis": 1,
+    "Git + Java": 1,
+    "AWS + Kafka": 1,
+    "AWS + PostgreSQL": 1,
+    "AWS + Python": 1,
+    "Kafka + PostgreSQL": 1,
+    "Kafka + Python": 1
+  },
+  "salaries": {
+    "category": [
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "category": "Backend",
+        "median": 137500.0,
+        "count": 2
+      },
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "category": "Data Engineering",
+        "median": 220000.0,
+        "count": 1
+      },
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "category": "Data Science",
+        "median": 255000.0,
+        "count": 1
+      },
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "category": "DevOps",
+        "median": 200000.0,
+        "count": 1
+      },
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "category": "Frontend",
+        "median": 90000.0,
+        "count": 1
+      },
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "category": "Fullstack",
+        "median": 160000.0,
+        "count": 1
+      },
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "category": "Information Security",
+        "median": 155000.0,
+        "count": 1
+      },
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "category": "Mobile Development",
+        "median": 175000.0,
+        "count": 1
+      },
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "category": "QA",
+        "median": 115000.0,
+        "count": 1
+      },
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "category": "System Administration",
+        "median": 105000.0,
+        "count": 1
+      }
+    ],
+    "grade": [
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "grade": "Intern",
+        "median": 45000.0,
+        "count": 1
+      },
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "grade": "Junior",
+        "median": 90000.0,
+        "count": 1
+      },
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "grade": "Middle",
+        "median": 200000.0,
+        "count": 1
+      },
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "grade": "Senior",
+        "median": 242500.0,
+        "count": 2
+      },
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "grade": "Unknown",
+        "median": 157500.0,
+        "count": 6
+      }
+    ],
+    "all": [
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "median": 160000.0,
+        "count": 11
+      }
+    ]
+  },
+  "remote_share": 41.7
+}

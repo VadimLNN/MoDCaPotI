@@ -1,0 +1,14 @@
+retention_days: 30
+hh:
+  enabled: true
+  queries: ["программист OR разработчик OR DevOps OR SRE OR QA OR Data engineer OR системный администратор OR информационная безопасность"]
+  pages: 2
+  per_page: 20
+  max_details: 40
+  interval: 0.6
+  timeout: 20
+telegram:
+  enabled: true
+  channels: []  # Public usernames, without @. Add channels after checking their rules.
+  limit: 100
+  timeout: 120

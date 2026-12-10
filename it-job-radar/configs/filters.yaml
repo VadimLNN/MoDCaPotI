@@ -1,0 +1,15 @@
+fuzzy_threshold: 90
+exclude: ['ищу работу', 'ищу стажировку', '#резюме', 'продам', 'запишитесь на курс', 'старт курса', 'вебинар', '#реклама', 'скидка на обучение']
+vacancy_markers: ['ваканси', '#hiring', 'we are hiring', 'ищем', 'требуется', 'приглашаем', 'job opening']
+categories:
+  SRE: ['\bsre\b', 'site reliability']
+  DevOps: ['devops', 'platform engineer']
+  Fullstack: ['full[ -]?stack', 'фулст[еэ]к']
+  Frontend: ['front[ -]?end', 'фронтенд', 'react', 'vue', 'angular']
+  Data Engineering: ['data engineer', 'инженер данных', '\betl\b']
+  Data Science: ['data scien', 'machine learning', '\bml\b', 'аналитик данных']
+  Information Security: ['безопасност', 'security', 'пентест', '\bsoc\b']
+  Mobile Development: ['android', '\bios\b', 'flutter', 'мобильн']
+  QA: ['\bqa\b', 'тестиров', 'quality assurance']
+  System Administration: ['системн.{0,8}администратор', 'sysadmin', 'system administrat']
+  Backend: ['back[ -]?end', 'бэкенд', 'бекенд', 'разработчик', 'developer', 'программист']
