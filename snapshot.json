@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "demo": false,
+  "generated_at": "2026-12-10T17:46:00.318586+00:00",
+  "vacancies": [],
+  "analytics": {
+    "total": 0,
+    "duplicates": 0,
+    "last_success": null,
+    "source": {},
+    "category": {},
+    "grade": {},
+    "work_format": {},
+    "skills": {},
+    "skill_pairs": {},
+    "salaries": {
+      "category": [],
+      "grade": [],
+      "all": []
+    },
+    "remote_share": 0
+  },
+  "history": [],
+  "sources": [
+    {
+      "source": "HH",
+      "status": "error",
+      "received": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "duplicates": 0,
+      "last_success": null,
+      "errors": [
+        "HTTPError HTTP 403"
+      ],
+      "seconds": 1.6685,
+      "stored": 0
+    },
+    {
+      "source": "Telegram",
+      "status": "skipped",
+      "received": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "duplicates": 0,
+      "seconds": 0,
+      "errors": [],
+      "last_success": null,
+      "stored": 0
+    }
+  ]
+}
