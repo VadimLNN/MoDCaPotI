@@ -1,0 +1,12 @@
+BOT_NAME = "bookparser"
+SPIDER_MODULES = ["bookparser.spiders"]
+
+USER_AGENT = "Mozilla/5.0"
+ROBOTSTXT_OBEY = False
+CONCURRENT_REQUESTS = 2
+DOWNLOAD_DELAY = 1
+DOWNLOAD_TIMEOUT = 30
+TELNETCONSOLE_ENABLED = False
+LOG_LEVEL = "INFO"
+
+ITEM_PIPELINES = {"bookparser.pipelines.BookPipeline": 300}
