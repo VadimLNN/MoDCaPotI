@@ -21,8 +21,6 @@ def main():
     report=dict(checked_at=utcnow(),environment='github-actions' if os.getenv('GITHUB_ACTIONS') else 'local',
                 runner_os=os.getenv('RUNNER_OS',platform.system()),run_id=os.getenv('GITHUB_RUN_ID'),
                 revision=os.getenv('GITHUB_SHA'),sources=[status for rows,status in results])
-    report['sources'].append(dict(source='GetMatch',status='disabled',received=0,unique_received=0,seconds=0,
-                                  errors=[sources['getmatch']['reason']]))
     save(ROOT/'reports/source-access.json',report)
     print(json.dumps(report,ensure_ascii=False,indent=2))
     return 0

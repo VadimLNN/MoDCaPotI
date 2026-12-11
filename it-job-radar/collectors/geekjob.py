@@ -13,11 +13,13 @@ BASE = 'https://geekjob.ru'
 SOURCE = 'GeekJob'
 
 
-def parse_list(html):
+def parse_list(html, page_url=BASE + '/vacancies'):
     soup = BeautifulSoup(html,'html.parser')
     links = list(dict.fromkeys(urljoin(BASE,a['href']) for a in soup.select('a[href]')
                               if re.match(r'^/vacancy/[\w-]+/?$',a['href'])))
-    next_link = soup.select_one('a[rel="next"][href]')
+    current = re.search(r'/vacancies/(\d+)',urlsplit(page_url).path)
+    page = int(current[1]) if current else 1
+    next_link = soup.select_one(f'a[href="/vacancies/{page+1}"]') or soup.select_one('a[rel="next"][href]')
     if not next_link:
         next_link = next((a for a in soup.select('a[href]') if re.search(r'следующ|далее|next|→|»',a.get_text(),re.I)),None)
     next_url = urljoin(BASE,next_link['href']) if next_link else None
@@ -34,8 +36,12 @@ def parse_detail(html,url):
     title = ld.get('title') or (soup.h1.get_text(' ',strip=True) if soup.h1 else None)
     if not title:
         raise SourceError('Missing vacancy title')
-    description = ld.get('description') or (soup.select_one('[itemprop="description"]') or soup.select_one('main') or soup).get_text('\n',strip=True)
+    description = ld.get('description') or (soup.select_one('#vacancy-description') or soup.select_one('[itemprop="description"]') or soup.select_one('main') or soup).get_text('\n',strip=True)
+    header=soup.select_one('article.vacancy section.main > header') or soup.select_one('header')
     company = ld.get('hiringOrganization') or {}
+    if not company and header:
+        employer=header.select_one('.company-name a[href^="/company/"]')
+        if employer:company={'name':employer.get_text(' ',strip=True)}
     location = ld.get('jobLocation') or []
     location = location if isinstance(location,list) else [location]
     cities,countries = [],[]
@@ -47,15 +53,20 @@ def parse_detail(html,url):
             c=address.get('addressCountry')
             if isinstance(c,dict):c=c.get('name')
             if c:countries.append(c)
+    location_text=header.select_one('.location').get_text(' ',strip=True) if header and header.select_one('.location') else None
+    if not cities and location_text:cities.append(location_text.split(',')[0].strip())
     date = ld.get('datePosted')
     if not date:
         time = soup.select_one('time[datetime], meta[itemprop="datePosted"]')
         date = time.get('datetime',time.get('content')) if time else None
     if date and len(date)==10:date += 'T00:00:00+00:00'
-    low,high,currency = ex.salary(soup.get_text(' ',strip=True))
+    salary_node=header.select_one('.salary') if header else None
+    low,high,currency = ex.salary(salary_node.get_text(' ',strip=True) if salary_node else '')
+    format_node=header.select_one('.jobformat') if header else None
+    grade_node=header.select_one('.category') if header else None
     return dict(id=url.rstrip('/').split('/')[-1],title=title,company=company.get('name'),description=description,
-                city=', '.join(cities) or None,country=countries[0] if len(set(countries))==1 else None,
-                salary_min=low,salary_max=high,currency=currency,skills=[],work_format=ex.work_format(description),
+                city=', '.join(cities) or None,location=location_text,grade=ex.grade(grade_node.get_text() if grade_node else title),country=countries[0] if len(set(countries))==1 else None,
+                salary_min=low,salary_max=high,currency=currency,skills=[],work_format=ex.work_format(format_node.get_text() if format_node else description),
                 source=SOURCE,url=url,published_at=date)
 
 
@@ -65,7 +76,7 @@ def collect(config):
     with Client(config) as client:
         for page in range(config['pages']):
             try:
-                links,next_url=parse_list(client.get(url).text)
+                links,next_url=parse_list(client.get(url).text,url)
                 fresh=[link for link in links if link not in seen]
                 if not fresh:break
                 for link in fresh:

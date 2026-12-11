@@ -70,8 +70,8 @@ def collect(config):
                     try:
                         response = client.get(BASE + '/api/frontend/vacancies', params=dict(type='all',sort='date',per_page=50,page=page))
                         data = response.json()
-                        if not isinstance(data.get('list'), list):
-                            raise SourceError('Unexpected list schema')
+                        if not isinstance(data, dict) or not isinstance(data.get('list'), list):
+                            raise ValueError('Unexpected list schema')
                         batch = [convert(x) for x in data['list'] if not x.get('archived')]
                     except requests.HTTPError as error:
                         if error.response.status_code not in (404, 410):

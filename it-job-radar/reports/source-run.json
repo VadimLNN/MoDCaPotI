@@ -1,0 +1,287 @@
+{
+  "environment": "local",
+  "snapshot_at": "2026-12-11T10:54:53.054506+00:00",
+  "total_stored": 1103,
+  "market": {
+    "Russia": 917,
+    "RemoteRussia": 13,
+    "Unknown": 173
+  },
+  "sources": [
+    {
+      "source": "HH",
+      "status": "error",
+      "received": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "duplicates": 0,
+      "last_success": null,
+      "errors": [
+        "HTTPError HTTP 403"
+      ],
+      "foreign_rejected": 0,
+      "invalid": 0,
+      "seconds": 1.4473,
+      "stored": 0
+    },
+    {
+      "source": "Работа России",
+      "status": "error",
+      "received": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "duplicates": 0,
+      "last_success": "2026-12-11T05:04:48.915954+00:00",
+      "errors": [
+        "ConnectTimeout"
+      ],
+      "foreign_rejected": 0,
+      "invalid": 0,
+      "seconds": 22.511,
+      "stored": 865
+    },
+    {
+      "source": "Хабр Карьера",
+      "status": "ok",
+      "received": 75,
+      "accepted": 28,
+      "rejected": 47,
+      "duplicates": 4,
+      "last_success": "2026-12-11T10:54:15.610132+00:00",
+      "errors": [],
+      "foreign_rejected": 0,
+      "invalid": 0,
+      "channels": [],
+      "unique_received": 28,
+      "russia_confirmed": 20,
+      "geography_unknown": 8,
+      "completeness": {
+        "title": 1.0,
+        "company": 1.0,
+        "description": 0.3571,
+        "city": 1.0,
+        "skills": 0.8214,
+        "currency": 0.6429
+      },
+      "salary_share": 0.6428571428571429,
+      "seconds": 48.7519,
+      "stored": 49
+    },
+    {
+      "source": "GeekJob",
+      "status": "ok",
+      "received": 30,
+      "accepted": 7,
+      "rejected": 23,
+      "duplicates": 0,
+      "last_success": "2026-12-11T10:54:31.172578+00:00",
+      "errors": [],
+      "foreign_rejected": 0,
+      "invalid": 0,
+      "channels": [],
+      "unique_received": 7,
+      "russia_confirmed": 3,
+      "geography_unknown": 4,
+      "completeness": {
+        "title": 1.0,
+        "company": 1.0,
+        "description": 1.0,
+        "city": 0.7143,
+        "skills": 0.8571,
+        "currency": 0.2857
+      },
+      "salary_share": 0.2857142857142857,
+      "seconds": 64.3123,
+      "stored": 7
+    },
+    {
+      "source": "Telegram Web",
+      "status": "ok",
+      "received": 581,
+      "accepted": 224,
+      "rejected": 357,
+      "duplicates": 2,
+      "last_success": "2026-12-11T10:54:51.698138+00:00",
+      "errors": [],
+      "foreign_rejected": 2,
+      "invalid": 0,
+      "channels": [
+        {
+          "channel": "devopssjob",
+          "status": "ok",
+          "received": 35,
+          "last_success": "2026-12-11T10:53:33.124725+00:00",
+          "errors": [],
+          "latest_post": "2026-12-10T08:55:18+00:00"
+        },
+        {
+          "channel": "habr_career",
+          "status": "ok",
+          "received": 36,
+          "last_success": "2026-12-11T10:53:39.095027+00:00",
+          "errors": [],
+          "latest_post": "2026-12-11T10:22:28+00:00"
+        },
+        {
+          "channel": "progjob",
+          "status": "ok",
+          "received": 34,
+          "last_success": "2026-12-11T10:53:45.083298+00:00",
+          "errors": [],
+          "latest_post": "2026-12-11T10:13:02+00:00"
+        },
+        {
+          "channel": "forpython",
+          "status": "ok",
+          "received": 40,
+          "last_success": "2026-12-11T10:53:51.069583+00:00",
+          "errors": [],
+          "latest_post": "2026-12-10T15:57:58+00:00"
+        },
+        {
+          "channel": "backend_frontend_jobs",
+          "status": "ok",
+          "received": 40,
+          "last_success": "2026-12-11T10:53:57.255536+00:00",
+          "errors": [],
+          "latest_post": "2026-12-10T07:03:01+00:00"
+        },
+        {
+          "channel": "forfrontend",
+          "status": "ok",
+          "received": 40,
+          "last_success": "2026-12-11T10:54:03.118381+00:00",
+          "errors": [],
+          "latest_post": "2026-12-10T16:40:58+00:00"
+        },
+        {
+          "channel": "jobforqa",
+          "status": "ok",
+          "received": 39,
+          "last_success": "2026-12-11T10:54:09.235778+00:00",
+          "errors": [],
+          "latest_post": "2026-12-11T07:00:00+00:00"
+        },
+        {
+          "channel": "devops_jobs_feed",
+          "status": "ok",
+          "received": 40,
+          "last_success": "2026-12-11T10:54:15.131177+00:00",
+          "errors": [],
+          "latest_post": "2026-12-11T10:12:02+00:00"
+        },
+        {
+          "channel": "datasciencejobs",
+          "status": "ok",
+          "received": 40,
+          "last_success": "2026-12-11T10:54:21.210803+00:00",
+          "errors": [],
+          "latest_post": "2026-12-11T06:01:13+00:00"
+        },
+        {
+          "channel": "golangjobsit",
+          "status": "ok",
+          "received": 40,
+          "last_success": "2026-12-11T10:54:27.307762+00:00",
+          "errors": [],
+          "latest_post": "2026-12-04T13:56:19+00:00"
+        },
+        {
+          "channel": "job_python",
+          "status": "ok",
+          "received": 40,
+          "last_success": "2026-12-11T10:54:33.116273+00:00",
+          "errors": [],
+          "latest_post": "2026-12-11T10:20:01+00:00"
+        },
+        {
+          "channel": "job_javadevs",
+          "status": "ok",
+          "received": 40,
+          "last_success": "2026-12-11T10:54:39.183891+00:00",
+          "errors": [],
+          "latest_post": "2026-12-11T10:30:01+00:00"
+        },
+        {
+          "channel": "infosec_work",
+          "status": "ok",
+          "received": 40,
+          "last_success": "2026-12-11T10:54:45.163168+00:00",
+          "errors": [],
+          "latest_post": "2026-12-11T08:30:28+00:00"
+        },
+        {
+          "channel": "jobforjunior",
+          "status": "ok",
+          "received": 40,
+          "last_success": "2026-12-11T10:54:51.059200+00:00",
+          "errors": [],
+          "latest_post": "2026-12-10T18:17:58+00:00"
+        }
+      ],
+      "posts_received": 544,
+      "unique_received": 222,
+      "russia_confirmed": 30,
+      "geography_unknown": 192,
+      "completeness": {
+        "title": 1.0,
+        "company": 0.2054,
+        "description": 0.7812,
+        "city": 0.0759,
+        "skills": 0.6741,
+        "currency": 0.1964
+      },
+      "salary_share": 0.19642857142857142,
+      "seconds": 84.8366,
+      "stored": 182
+    },
+    {
+      "source": "Telegram",
+      "status": "skipped",
+      "received": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "duplicates": 0,
+      "seconds": 0,
+      "errors": [],
+      "last_success": null,
+      "stored": 0
+    },
+    {
+      "source": "SuperJob",
+      "status": "skipped",
+      "received": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "duplicates": 0,
+      "seconds": 0,
+      "errors": [],
+      "last_success": null,
+      "stored": 0
+    },
+    {
+      "source": "GetMatch",
+      "status": "skipped",
+      "received": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "duplicates": 0,
+      "seconds": 0,
+      "errors": [],
+      "reason": "Публичный HTML не содержит вакансий; /api/ закрыт robots.txt.",
+      "last_success": null,
+      "stored": 0
+    }
+  ],
+  "github_actions": {
+    "executed": false,
+    "workflow": ".github/workflows/it-job-radar-sources.yml",
+    "reason": "Новый workflow не загружен и не запущен на GitHub; commit/push не разрешены."
+  },
+  "previous_successful_trudvsem_run": {
+    "received": 1353,
+    "unique_received": 865,
+    "seconds": 178.3808,
+    "last_success": "2026-12-11T05:04:48.915954+00:00"
+  }
+}

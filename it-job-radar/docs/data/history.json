@@ -9,13 +9,13 @@
   },
   {
     "date": "2026-12-11",
-    "total": 1025,
+    "total": 1103,
     "sources": {
       "Работа России": 865,
-      "Telegram Web": 132,
-      "Хабр Карьера": 25,
-      "GeekJob": 3
+      "Telegram Web": 182,
+      "Хабр Карьера": 49,
+      "GeekJob": 7
     },
-    "duplicates": 105
+    "duplicates": 6
   }
 ]

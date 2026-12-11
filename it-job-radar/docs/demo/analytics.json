@@ -1,7 +1,7 @@
 {
   "total": 12,
   "duplicates": 0,
-  "last_success": "2026-12-10T16:53:18.070674+00:00",
+  "last_success": "2026-12-11T10:56:37.748865+00:00",
   "source": {
     "Telegram": 6,
     "HH": 6
@@ -31,9 +31,12 @@
     "Hybrid": 4,
     "Office": 3
   },
+  "market": {
+    "Russia": 12
+  },
   "skills": {
-    "Linux": 5,
     "Python": 5,
+    "Linux": 5,
     "Git": 4,
     "PostgreSQL": 3,
     "Go": 2,
@@ -47,9 +50,9 @@
     "Kafka": 1,
     "AWS": 1,
     "JavaScript": 1,
-    "Bash": 1,
     "Ansible": 1,
     "Nginx": 1,
+    "Bash": 1,
     "Jenkins": 1,
     "Grafana": 1
   },

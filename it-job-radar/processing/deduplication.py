@@ -12,13 +12,17 @@ def canonical(text):
 
 def exact_keys(row):
     keys = {('id', row['source'], row['id']), ('url', row['url'], row.get('post_part') if 't.me/' in row['url'] else None)}
-    if row.get('company') and row.get('description'):
+    if row.get('dedup_hash'):
+        keys.add(('hash',row['dedup_hash']))
+    elif row.get('company') and row.get('description') and not row.get('description_redacted'):
         values = [canonical(row.get(k)) for k in ('title', 'company', 'description', 'city', 'grade', 'work_format')]
         keys.add(('hash', hashlib.sha256('\0'.join(values).encode()).hexdigest()))
     return keys
 
 
 def fuzzy(a, b, threshold=90):
+    if a.get('description_redacted') or b.get('description_redacted'):
+        return False
     if not a.get('company') or not b.get('company') or not a.get('description') or not b.get('description'):
         return False
     for key in ('city', 'grade', 'work_format'):
@@ -31,8 +35,10 @@ def fuzzy(a, b, threshold=90):
 
 def deduplicate(rows, threshold=90, method='combined'):
     kept, seen, removed = [], set(), Counter()
-    # Newest versions win. Refreshes by source/id are handled before this step.
-    for row in sorted(rows, key=lambda x: x['collected_at'], reverse=True):
+    # Keep a complete original over a later digest; same-ID refreshes happen before this step.
+    for row in sorted(rows, key=lambda x: (x.get('market') in ('Russia','RemoteRussia'),
+                     bool(x.get('company')), bool(x.get('description')) and not x.get('description_redacted'),
+                     x['collected_at']), reverse=True):
         keys = exact_keys(row)
         duplicate = method != 'fuzzy' and bool(seen & keys)
         if not duplicate and method != 'exact':

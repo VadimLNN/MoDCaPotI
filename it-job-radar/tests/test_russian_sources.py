@@ -133,3 +133,49 @@ def test_foreign_rejected_without_failing_source():
              work_format='Office',url='https://career.habr.com/vacancies/1',published_at='2026-12-10T00:00:00+00:00')
     rows,status=run_source('Хабр Карьера',lambda:[raw],aliases,filters)
     assert rows==[] and status['status']=='ok' and status['foreign_rejected']==1
+
+
+def test_digest_does_not_replace_confirmed_original():
+    _,aliases,filters=configuration()
+    base=dict(id='1',source='Хабр Карьера',title='Backend developer',company='Example',city='Москва',
+              description='Python application development',url='https://career.habr.com/vacancies/1',
+              published_at='2026-12-10T00:00:00+00:00',collected_at='2026-12-10T01:00:00+00:00')
+    original=normalize(base,aliases,filters)
+    digest=normalize(dict(base,source='Telegram Web',id='jobs/1',company=None,city=None,description='',collected_at='2026-12-10T02:00:00+00:00'),aliases,filters)
+    assert deduplicate([digest,original])[0]==[original]
+
+
+def test_public_summaries_do_not_create_false_duplicates():
+    from processing.deduplication import exact_keys, fuzzy
+    _,aliases,filters=configuration()
+    base=dict(id='1',source='Хабр Карьера',title='Backend developer',company='Example',city='Москва',
+              description='Навыки: Python',url='https://career.habr.com/vacancies/1',published_at='2026-12-10T00:00:00+00:00')
+    a=normalize(base,aliases,filters);a['description_redacted']=True
+    b=dict(a,id='2',url='https://career.habr.com/vacancies/2')
+    assert not exact_keys(a)&exact_keys(b)
+    assert not fuzzy(a,b)
+
+
+def test_geekjob_numbered_pages_do_not_jump_to_last():
+    html='<a href="/vacancy/1">Python</a><a href="/vacancies/2">2</a><a href="/vacancies/3">3</a><a href="/vacancies/5">chevron_right</a>'
+    assert geekjob.parse_list(html)[1]=='https://geekjob.ru/vacancies/2'
+    assert geekjob.parse_list(html,'https://geekjob.ru/vacancies/2')[1]=='https://geekjob.ru/vacancies/3'
+
+
+def test_geekjob_header_fields_ignore_related_jobs():
+    html='''<article class="vacancy"><section class="main"><header><h1>DevOps Engineer</h1><h5 class="company-name"><a href="/company/1">Example</a></h5><div class="location">Москва, Россия</div><div class="category">Сеньор</div><div class="jobinfo"><span class="jobformat">Работа в офисе</span><span class="salary">400 000 ₽</span></div></header><div id="vacancy-description">Python Linux</div></section></article><aside>Remote, 999999 USD</aside>'''
+    row=geekjob.parse_detail(html,'https://geekjob.ru/vacancy/1')
+    assert row['company']=='Example' and row['city']=='Москва'
+    assert row['salary_min']==400000 and row['currency']=='RUB'
+    assert row['work_format']=='Office' and row['grade']=='Senior'
+    assert row['description']=='Python Linux'
+
+
+def test_habr_changed_json_schema_falls_back_to_public_html(monkeypatch):
+    client=Mock();client.__enter__=Mock(return_value=client);client.__exit__=Mock(return_value=False)
+    html='<div class="vacancy-card"><a class="vacancy-card__title-link" href="/vacancies/1">Backend developer</a><time datetime="2026-12-10T00:00:00+00:00"></time></div>'
+    client.get.side_effect=[Mock(json=lambda:{'unrecognized':[]}),Mock(text=html)]
+    monkeypatch.setattr(habr,'Client',lambda config:client)
+    out=habr.collect({'pages':1,'max_details':0})
+    assert len(out['items'])==1 and out['status']=='ok'
+    assert client.get.call_args_list[1].args[0]=='https://career.habr.com/vacancies'

@@ -13,7 +13,7 @@ import analytics
 from collectors import hh, trudvsem, habr, geekjob, telegram_web, superjob
 from processing import extraction as ex
 from processing.market import classify
-from processing.deduplication import deduplicate
+from processing.deduplication import deduplicate, exact_keys
 from processing.normalization import normalize, utcnow, clean
 from storage import load, merge, save
 
@@ -39,6 +39,8 @@ def configuration():
             raise ValueError('Invalid source limits: '+key)
     if any(sources.get(key,{}).get('enabled') for key in ('himalayas','remote_ok','arbeitnow')):
         raise ValueError('International sources are disabled for the Russian market')
+    if sources.get('getmatch',{}).get('enabled'):
+        raise ValueError('GetMatch has no verified public collection method')
     return sources, aliases, filters
 
 
@@ -129,6 +131,8 @@ def pipeline(output, results, sources, filters, demo=False):
             statuses.append(dict(old,status='skipped',received=0,accepted=0,rejected=0,duplicates=0,errors=[]))
     for row in previous['vacancies']:
         row['description']=clean(row.get('description'))
+        if row['source'] in ('Хабр Карьера','GeekJob','Telegram Web','Telegram','SuperJob') and row['description'].startswith('Навыки:'):
+            row['description_redacted']=True
         if 'market' not in row:
             row['market'],row['market_evidence']=classify(row)
     merged = merge(previous['vacancies'], new, sources['retention_days'], successful, successful_channels)
@@ -142,6 +146,8 @@ def pipeline(output, results, sources, filters, demo=False):
     # Publish derived facts and links for third-party boards/posts, not complete reposts.
     for row in vacancies:
         if row['source'] in ('Хабр Карьера','GeekJob','Telegram Web','Telegram','SuperJob'):
+            row['dedup_hash']=next((key[1] for key in exact_keys(row) if key[0]=='hash'),None)
+            row['description_redacted']=True
             row['description']='Навыки: '+', '.join(row['skills']) if row['skills'] else ''
     stats = analytics.calculate(vacancies, duplicate_count, last_success)
     history = previous['history']
@@ -191,6 +197,9 @@ def collect_sources(sources, aliases, filters, selected=None):
         else:
             skipped.append(([],dict(source=name,status='skipped',received=0,accepted=0,rejected=0,
                                    duplicates=0,seconds=0,errors=[])))
+    if not selected:
+        skipped.append(([],dict(source='GetMatch',status='skipped',received=0,accepted=0,rejected=0,
+                               duplicates=0,seconds=0,errors=[],reason=sources['getmatch']['reason'])))
     with ThreadPoolExecutor(max_workers=5) as pool:
         futures=[pool.submit(run_source,name,fn,aliases,filters) for name,fn in tasks]
         return [f.result() for f in futures]+skipped
