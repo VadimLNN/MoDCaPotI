@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "demo": false,
-  "generated_at": "2026-12-10T17:46:00.318586+00:00",
+  "generated_at": "2026-12-11T05:11:46.255198+00:00",
   "vacancies": [],
   "analytics": {
     "total": 0,
@@ -33,7 +33,7 @@
       "errors": [
         "HTTPError HTTP 403"
       ],
-      "seconds": 1.6685,
+      "seconds": 1.8806,
       "stored": 0
     },
     {
