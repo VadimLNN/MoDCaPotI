@@ -11,7 +11,7 @@ def canonical(text):
 
 
 def exact_keys(row):
-    keys = {('id', row['source'], row['id']), ('url', row['url'])}
+    keys = {('id', row['source'], row['id']), ('url', row['url'], row.get('post_part') if 't.me/' in row['url'] else None)}
     if row.get('company') and row.get('description'):
         values = [canonical(row.get(k)) for k in ('title', 'company', 'description', 'city', 'grade', 'work_format')]
         keys.add(('hash', hashlib.sha256('\0'.join(values).encode()).hexdigest()))

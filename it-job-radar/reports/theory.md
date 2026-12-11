@@ -63,7 +63,7 @@ Precision = TP / (TP + FP), Recall = TP / (TP + FN), F1 = 2PR / (P + R).
 ## Параллельная обработка
 
 В последовательной схеме длительности независимых ожиданий складываются. ThreadPoolExecutor
-позволяет выполнять сетевые ожидания одновременно. HH и Telegram запускаются в двух потоках;
+позволяет выполнять сетевые ожидания одновременно. HH, «Работа России» и Telegram запускаются в трёх потоках;
 внутри HH запросы остаются последовательными с паузой. Ускорение S = T₁ / Tₚ, производительность
 Q = N / T. Оно зависит от доли ожидания, накладных расходов, доступных ресурсов и ограничений API.
 Потоки не означают произвольного ускорения вычислительно тяжёлого Python-кода.
@@ -104,3 +104,5 @@ canvas сохраняют информацию без графика. Фильт
 - [Pytest monkeypatch](https://docs.pytest.org/en/stable/how-to/monkeypatch.html) — изоляция внешних зависимостей.
 - [Chart.js](https://www.chartjs.org/docs/latest/) — статические графики с интерактивными подсказками.
 - [GitHub Pages custom workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) — upload artifact и deploy job.
+
+Дополнительный источник проверен 11.12.2026 (UTC+7): [открытый API «Работы России»](https://trudvsem.ru/opendata/api). Он предоставляет JSON, поиск, пагинацию limit/offset и фильтр даты изменения modifiedFrom.

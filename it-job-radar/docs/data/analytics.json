@@ -1,17 +1,299 @@
 {
-  "total": 0,
-  "duplicates": 0,
-  "last_success": null,
-  "source": {},
-  "category": {},
-  "grade": {},
-  "work_format": {},
-  "skills": {},
-  "skill_pairs": {},
-  "salaries": {
-    "category": [],
-    "grade": [],
-    "all": []
+  "total": 1025,
+  "duplicates": 105,
+  "last_success": "2026-12-11T05:04:48.915954+00:00",
+  "source": {
+    "Работа России": 865,
+    "Telegram Web": 132,
+    "Хабр Карьера": 25,
+    "GeekJob": 3
   },
-  "remote_share": 0
+  "category": {
+    "Backend": 408,
+    "Information Security": 212,
+    "System Administration": 202,
+    "QA": 49,
+    "Other": 45,
+    "DevOps": 39,
+    "Frontend": 19,
+    "Mobile Development": 18,
+    "Data Science": 14,
+    "SRE": 9,
+    "Data Engineering": 6,
+    "Fullstack": 4
+  },
+  "grade": {
+    "Unknown": 874,
+    "Senior": 95,
+    "Middle": 24,
+    "Junior": 14,
+    "Lead": 11,
+    "Intern": 7
+  },
+  "work_format": {
+    "Unknown": 940,
+    "Remote": 56,
+    "Hybrid": 15,
+    "Office": 14
+  },
+  "market": {
+    "Russia": 906,
+    "Unknown": 111,
+    "RemoteRussia": 8
+  },
+  "skills": {
+    "Linux": 172,
+    "Python": 113,
+    "PostgreSQL": 85,
+    "Git": 80,
+    "Docker": 62,
+    "Bash": 51,
+    "Kubernetes": 47,
+    "Java": 45,
+    "C++": 42,
+    "JavaScript": 42,
+    "Grafana": 31,
+    "Ansible": 29,
+    "TypeScript": 28,
+    "Kafka": 25,
+    "Prometheus": 23,
+    "C#": 23,
+    "Go": 23,
+    "GitLab CI": 22,
+    "React": 21,
+    "PHP": 20
+  },
+  "skill_pairs": {
+    "Linux + Python": 56,
+    "Bash + Linux": 50,
+    "Bash + Python": 44,
+    "Docker + Python": 36,
+    "PostgreSQL + Python": 35,
+    "Docker + Linux": 33,
+    "Git + Linux": 32,
+    "Kubernetes + Linux": 31,
+    "Docker + Kubernetes": 30,
+    "Kubernetes + Python": 27,
+    "Ansible + Linux": 27,
+    "Linux + PostgreSQL": 27,
+    "Git + Python": 26,
+    "Docker + PostgreSQL": 26,
+    "Git + PostgreSQL": 26
+  },
+  "salaries": {
+    "category": [
+      {
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "category": "Frontend",
+        "median": 800.0,
+        "count": 2
+      },
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "category": "Backend",
+        "median": 60000.0,
+        "count": 360
+      },
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "category": "Data Engineering",
+        "median": 229900.0,
+        "count": 3
+      },
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "category": "Data Science",
+        "median": 185000.0,
+        "count": 8
+      },
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "category": "DevOps",
+        "median": 150000.0,
+        "count": 21
+      },
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "category": "Frontend",
+        "median": 100000.0,
+        "count": 4
+      },
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "category": "Fullstack",
+        "median": 233750.0,
+        "count": 2
+      },
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "category": "Information Security",
+        "median": 75000.0,
+        "count": 204
+      },
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "category": "Mobile Development",
+        "median": 120000.0,
+        "count": 13
+      },
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "category": "Other",
+        "median": 100000.0,
+        "count": 40
+      },
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "category": "QA",
+        "median": 80000.0,
+        "count": 39
+      },
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "category": "SRE",
+        "median": 150000.0,
+        "count": 5
+      },
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "category": "System Administration",
+        "median": 40000.0,
+        "count": 200
+      },
+      {
+        "currency": "USD",
+        "tax_basis": "unknown",
+        "category": "Backend",
+        "median": 3600.0,
+        "count": 2
+      },
+      {
+        "currency": "USD",
+        "tax_basis": "unknown",
+        "category": "DevOps",
+        "median": 7000.0,
+        "count": 1
+      },
+      {
+        "currency": "USD",
+        "tax_basis": "unknown",
+        "category": "Frontend",
+        "median": 800.0,
+        "count": 3
+      }
+    ],
+    "grade": [
+      {
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "grade": "Intern",
+        "median": 800.0,
+        "count": 1
+      },
+      {
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "grade": "Junior",
+        "median": 800.0,
+        "count": 1
+      },
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "grade": "Intern",
+        "median": 28000.0,
+        "count": 3
+      },
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "grade": "Junior",
+        "median": 60000.0,
+        "count": 5
+      },
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "grade": "Lead",
+        "median": 178750.0,
+        "count": 6
+      },
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "grade": "Middle",
+        "median": 102000.0,
+        "count": 13
+      },
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "grade": "Senior",
+        "median": 125300.0,
+        "count": 78
+      },
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "grade": "Unknown",
+        "median": 60000.0,
+        "count": 794
+      },
+      {
+        "currency": "USD",
+        "tax_basis": "unknown",
+        "grade": "Junior",
+        "median": 800.0,
+        "count": 4
+      },
+      {
+        "currency": "USD",
+        "tax_basis": "unknown",
+        "grade": "Lead",
+        "median": 6000.0,
+        "count": 1
+      },
+      {
+        "currency": "USD",
+        "tax_basis": "unknown",
+        "grade": "Senior",
+        "median": 7000.0,
+        "count": 1
+      }
+    ],
+    "all": [
+      {
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "median": 800.0,
+        "count": 2
+      },
+      {
+        "currency": "RUB",
+        "tax_basis": "unknown",
+        "median": 60000.0,
+        "count": 899
+      },
+      {
+        "currency": "USD",
+        "tax_basis": "unknown",
+        "median": 1000.0,
+        "count": 6
+      }
+    ]
+  },
+  "remote_share": 5.5
 }

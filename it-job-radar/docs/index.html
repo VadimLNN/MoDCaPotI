@@ -23,8 +23,8 @@
     <header class="topbar"><span>МОНИТОРИНГ / <strong id="breadcrumb">Обзор</strong></span><div class="toolbar"><a id="mode-link" href="?demo=1">Демо</a><button id="theme" type="button" aria-label="Переключить тему">◐ Тема</button></div></header>
     <div id="status" role="status" aria-live="polite">Загрузка данных…</div>
     <section id="overview" class="page">
-      <div class="page-heading"><div><p class="eyebrow">ДАННЫЕ ДЛЯ НОВЫХ РЕШЕНИЙ</p><h1>Рынок IT в деталях<span>.</span></h1><p class="muted">Технологии, направления и предложения — в одном месте.</p></div><span class="pill">HH.ru + Telegram</span></div>
-      <p class="notice">Это ограниченная выборка объявлений, а не исчерпывающая статистика рынка. Зарплаты разделены по валюте и налоговой базе.</p>
+      <div class="page-heading"><div><p class="eyebrow">ДАННЫЕ ДЛЯ НОВЫХ РЕШЕНИЙ</p><h1>Рынок IT в деталях<span>.</span></h1><p class="muted">Технологии, направления и предложения — в одном месте.</p></div><span class="pill">Российский рынок IT</span></div>
+      <p class="notice">Российский рынок: подтверждённая география и отдельно отмеченные объявления с неизвестной географией. Это ограниченная выборка, а не весь рынок. Зарплаты разделены по валюте и налоговой базе.</p>
       <div id="metrics" class="metrics"></div>
       <div class="charts">
         <article class="panel wide"><h2>Кого ищут компании</h2><p class="muted">Распределение по специальностям</p><div class="chart"><canvas id="category-chart" role="img" aria-label="Вакансии по специальностям"></canvas></div><div id="category-summary" class="chart-summary"></div></article>
@@ -42,7 +42,7 @@
         <label class="search">Поиск<input id="query" type="search" placeholder="Python, DevOps, название компании…"></label>
         <label>Специальность<select id="filter-category"></select></label><label>Грейд<select id="filter-grade"></select></label>
         <label>Технология<select id="filter-skills"></select></label><label>Город<select id="filter-city"></select></label>
-        <label>Формат работы<select id="filter-work_format"></select></label><label>Источник<select id="filter-source"></select></label>
+        <label>Формат работы<select id="filter-work_format"></select></label><label>Источник<select id="filter-source"></select></label><label>География<select id="filter-market"></select></label>
         <label>Валюта<select id="filter-currency"></select></label><label>Зарплата от<input id="min-salary" type="number" min="0" step="1000" placeholder="Любая"></label>
         <label>Сортировка<select id="sort"><option value="date">Сначала новые</option><option value="salary">Зарплата по убыванию</option></select></label>
         <button type="reset">Сбросить фильтры</button>
@@ -53,7 +53,7 @@
       <div class="page-heading"><div><p class="eyebrow">ПРОЗРАЧНОСТЬ СБОРА</p><h1>Источники данных<span>.</span></h1><p class="muted">Результаты последнего запуска и сохранённая выборка.</p></div></div>
       <div id="source-list" class="source-list"></div><p class="notice">Пропущенный Telegram обычно означает отсутствие каналов или переменных авторизации. При ошибке старые данные сохраняются. Дубликаты считаются после объединения; обновления одного ID не считаются дубликатами.</p>
     </section>
-    <footer>IT JOB RADAR <span>Курсовой проект · Методы сбора и обработки информации в сети Интернет</span></footer>
+    <footer>IT JOB RADAR · <a href="https://trudvsem.ru/" target="_blank" rel="noopener noreferrer">Открытые данные «Работы России»</a> <span>Курсовой проект · Методы сбора и обработки информации в сети Интернет</span></footer>
   </main>
 </body>
 </html>

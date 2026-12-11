@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-10T16:53:00.011106+00:00",
+  "generated_at": "2026-12-10T17:33:18.645803+00:00",
   "python": "3.14.10",
   "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44",
   "source_comparison": {
-    "snapshot_at": "2026-12-10T16:41:40.882273+00:00",
+    "snapshot_at": "2026-12-10T17:31:51.166053+00:00",
     "mode": "real",
     "sources": [
       {
@@ -13,10 +13,27 @@
         "unique_received": null,
         "completeness": null,
         "salary_share": null,
-        "seconds": 1.3906,
+        "seconds": 1.3018,
         "errors": [
-          "HTTPError"
+          "HTTPError HTTP 403"
         ]
+      },
+      {
+        "source": "Работа России",
+        "status": "ok",
+        "received": 60,
+        "unique_received": 53,
+        "completeness": {
+          "title": 1.0,
+          "company": 1.0,
+          "description": 1.0,
+          "city": 0.8621,
+          "skills": 0.5345,
+          "currency": 1.0
+        },
+        "salary_share": 1.0,
+        "seconds": 35.9172,
+        "errors": []
       },
       {
         "source": "Telegram",
@@ -42,7 +59,7 @@
       "precision": 1.0,
       "recall": 0.5714285714285714,
       "f1": 0.7272727272727273,
-      "median_seconds": 0.0004460820055101067
+      "median_seconds": 0.000434635003330186
     },
     {
       "method": "fuzzy",
@@ -55,7 +72,7 @@
       "precision": 0.8,
       "recall": 0.5714285714285714,
       "f1": 0.6666666666666666,
-      "median_seconds": 0.00020547800522763282
+      "median_seconds": 0.00019912900461349636
     },
     {
       "method": "combined",
@@ -68,7 +85,7 @@
       "precision": 0.8571428571428571,
       "recall": 0.8571428571428571,
       "f1": 0.8571428571428571,
-      "median_seconds": 0.0005572210066020489
+      "median_seconds": 0.0005431220051832497
     }
   ],
   "concurrency": {
@@ -78,30 +95,30 @@
       {
         "workers": 1,
         "tasks": 24,
-        "median_seconds": 0.26349438600300346,
-        "throughput_per_second": 91.08353450735923,
+        "median_seconds": 0.2653056499984814,
+        "throughput_per_second": 90.4616995534674,
         "speedup": 1.0
       },
       {
         "workers": 2,
         "tasks": 24,
-        "median_seconds": 0.1322011939919321,
-        "throughput_per_second": 181.54147686037285,
-        "speedup": 1.9931316658084335
+        "median_seconds": 0.13296033900405746,
+        "throughput_per_second": 180.50495493447568,
+        "speedup": 1.9953743498682357
       },
       {
         "workers": 4,
         "tasks": 24,
-        "median_seconds": 0.06817412500095088,
-        "throughput_per_second": 352.03972181036795,
-        "speedup": 3.865020431128794
+        "median_seconds": 0.06845908999093808,
+        "throughput_per_second": 350.5743357555129,
+        "speedup": 3.8753896675167585
       },
       {
         "workers": 8,
         "tasks": 24,
-        "median_seconds": 0.03874871500011068,
-        "throughput_per_second": 619.3753779946367,
-        "speedup": 6.800080622086457
+        "median_seconds": 0.039155740989372134,
+        "throughput_per_second": 612.9369383282572,
+        "speedup": 6.775651367969057
       }
     ]
   }

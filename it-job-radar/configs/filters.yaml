@@ -1,6 +1,6 @@
 fuzzy_threshold: 90
-exclude: ['ищу работу', 'ищу стажировку', '#резюме', 'продам', 'запишитесь на курс', 'старт курса', 'вебинар', '#реклама', 'скидка на обучение']
-vacancy_markers: ['ваканси', '#hiring', 'we are hiring', 'ищем', 'требуется', 'приглашаем', 'job opening']
+exclude: ['ищу работу', 'ищу стажировку', '#резюме', 'продам', 'запишитесь на курс', 'старт курса', 'вебинар', '#реклама', 'скидка на обучение', 'erid', '#resume', '#cv', 'продаю курс', 'набор на курс']
+vacancy_markers: ['ваканси', '#hiring', 'we are hiring', 'ищем', 'требуется', 'приглашаем', 'job opening', '#vacancy', '#job']
 categories:
   SRE: ['\bsre\b', 'site reliability']
   DevOps: ['devops', 'platform engineer']

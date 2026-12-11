@@ -8,6 +8,7 @@ def calculate(rows, duplicates, last_success):
     result = dict(total=len(rows), duplicates=duplicates, last_success=last_success)
     for key in ('source', 'category', 'grade', 'work_format'):
         result[key] = dict(Counter(row[key] for row in rows).most_common())
+    result['market'] = dict(Counter(row.get('market','Unknown') for row in rows))
     result['skills'] = dict(Counter(skill for row in rows for skill in set(row['skills'])).most_common(20))
     result['skill_pairs'] = dict(Counter(' + '.join(pair) for row in rows
                                         for pair in combinations(sorted(set(row['skills'])), 2)).most_common(15))

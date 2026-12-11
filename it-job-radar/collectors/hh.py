@@ -42,7 +42,7 @@ def convert(item):
     return dict(id=item['id'], title=item['name'], company=(item.get('employer') or {}).get('name'),
                 description=item.get('description', ''), salary_min=salary.get('from'),
                 salary_max=salary.get('to'), currency=salary.get('currency'), salary_gross=salary.get('gross'),
-                city=(item.get('area') or {}).get('name'), work_format=work_format,
+                city=(item.get('area') or {}).get('name'), country='RU', work_format=work_format,
                 experience=(item.get('experience') or {}).get('name'),
                 skills=[x['name'] for x in item.get('key_skills') or []], source='HH',
                 url=item['alternate_url'], published_at=item['published_at'])
@@ -56,7 +56,7 @@ def collect(config):
         for query in config['queries']:
             for page in range(min(config['pages'], 2000 // config['per_page'])):
                 data = request(session, '/vacancies', config, text=query, page=page,
-                               per_page=config['per_page'], order_by='publication_time')
+                               per_page=config['per_page'], area=113, order_by='publication_time')
                 for item in data['items']:
                     if item['id'] in seen:
                         continue

@@ -28,9 +28,12 @@ def save(path, data):
             os.unlink(name)
 
 
-def merge(old, new, days, successful_sources):
+def merge(old, new, days, successful_sources, successful_channels=()):
     records = {(row['source'], row['id']): row for row in old}
     records.update({(row['source'], row['id']): row for row in new})
     cutoff = datetime.now(timezone.utc) - timedelta(days=days)
-    return [row for row in records.values() if row['source'] not in successful_sources
-            or datetime.fromisoformat(row['published_at']) >= cutoff]
+    def refreshed(row):
+        return row['source'] in successful_sources or (row['source'] in ('Telegram', 'Telegram Web')
+            and (row['source'],row['id'].split('/')[0].lower()) in successful_channels)
+    return [row for row in records.values() if not refreshed(row)
+            or datetime.fromisoformat(row.get('updated_at') or row.get('published_at') or row['collected_at']) >= cutoff]

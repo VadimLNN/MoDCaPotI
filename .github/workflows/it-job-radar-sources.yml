@@ -1,0 +1,33 @@
+name: IT Job Radar · Source access audit
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: it-job-radar-source-access
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: it-job-radar
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: python -m venv .venv
+      - run: .venv/bin/python -m pip install -r requirements.lock.txt
+      - name: Probe public sources from GitHub runner (including HH)
+        env:
+          HH_USER_AGENT: ${{ vars.HH_USER_AGENT }}
+        run: .venv/bin/python source_probe.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: it-job-radar-source-access-${{ github.run_id }}
+          path: it-job-radar/reports/source-access.json
+          if-no-files-found: warn
+          retention-days: 30

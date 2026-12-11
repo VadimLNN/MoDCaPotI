@@ -9,6 +9,47 @@ hh:
   timeout: 20
 telegram:
   enabled: true
-  channels: []  # Public usernames, without @. Add channels after checking their rules.
+  channels: []  # username, @username or https://t.me/username; public channels only.
   limit: 100
   timeout: 120
+trudvsem:
+  enabled: true
+  industry: InformationTechnology
+  queries: ["программист", "разработчик", "DevOps", "тестировщик", "системный администратор", "информационная безопасность", "инженер данных"]
+  pages: 2
+  per_page: 100
+  interval: 2
+  timeout: 60
+habr:
+  enabled: true
+  pages: 3
+  max_details: 20
+  interval: 2
+  timeout: 30
+geekjob:
+  enabled: true
+  pages: 3
+  max_details: 30
+  interval: 2
+  timeout: 30
+telegram_web:
+  enabled: true
+  pages: 2
+  interval: 3
+  timeout: 25
+  channels: [devopssjob, habr_career, progjob, forpython, backend_frontend_jobs, forfrontend, jobforqa, devops_jobs_feed, datasciencejobs, golangjobsit, job_python, job_javadevs, infosec_work, jobforjunior]
+getmatch:
+  enabled: false
+  reason: "Публичный HTML не содержит вакансий; /api/ закрыт robots.txt."
+superjob:
+  enabled: false
+  pages: 2
+  per_page: 40
+  interval: 2
+  timeout: 30
+himalayas:
+  enabled: false
+remote_ok:
+  enabled: false
+arbeitnow:
+  enabled: false

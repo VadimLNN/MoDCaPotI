@@ -77,5 +77,10 @@ def salary(text):
 
 
 def labeled(text, names):
-    match = re.search(rf'(?im)^\s*(?:{names})\s*:\s*([^\n]+)', text)
+    match = re.search(rf'(?im)^\s*(?:{names})\s*[:：—–-]\s*([^\n]+)', text)
     return match[1].strip() if match else None
+
+
+def is_it(title, filters):
+    return category(title,filters['categories']) != 'Other' or bool(re.search(
+        r'техни[чч]еск.{0,8}поддерж|техподдерж|\bIT[ -]|\bИТ[ -]|\bDBA\b|баз данных|системн.{0,8}аналитик|бизнес.{0,5}аналитик|аналитик.{0,8}данных|\bSOC\b', title,re.I))
